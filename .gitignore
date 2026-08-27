@@ -1,0 +1,28 @@
+# Backend (Maven / Spring Boot)
+target/
+*.class
+*.jar
+*.log
+.mvn/
+mvnw
+mvnw.cmd
+
+# Frontend (Angular / Node)
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.err
+*.log
+
+# Env / OS
+.env
+.DS_Store

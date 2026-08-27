@@ -1,0 +1,39 @@
+<div class="auth-wrap">
+  <div class="auth-banner">
+    <div class="leaf">🌿</div>
+    <h1>Selamat Datang Kembali</h1>
+    <p>Masuk ke Hutan Exotic Kadal Store</p>
+  </div>
+
+  <div class="auth-card">
+    <h2>Login</h2>
+    <p class="subtitle">Masukkan akunmu untuk melanjutkan</p>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">🐾</span>
+          <input formControlName="username" placeholder="admin" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input formControlName="password" type="password" placeholder="admin123" autocomplete="current-password" />
+        </div>
+      </div>
+
+      <button class="btn" type="submit" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        <span *ngIf="!loading">Masuk</span>
+      </button>
+    </form>
+
+    <p class="foot">Belum punya akun? <a routerLink="/register">Daftar di sini</a></p>
+  </div>
+</div>

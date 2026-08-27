@@ -1,0 +1,22 @@
+<div class="card" *ngIf="product">
+  <div class="row">
+    <div style="flex:0 0 320px;">
+      <img *ngIf="product.imageUrl" [src]="product.imageUrl" [alt]="product.name" style="width:100%;border-radius:8px;background:#eee;" />
+      <img *ngIf="!product.imageUrl" src="https://via.placeholder.com/320x240?text=No+Image" [alt]="product.name" style="width:100%;border-radius:8px;" />
+    </div>
+    <div>
+      <h2>{{ product.name }}</h2>
+      <div class="price" style="font-size:22px;">{{ product.price | currency:'IDR':'symbol':'1.0-0' }}</div>
+      <p>{{ product.description }}</p>
+      <p class="muted" *ngIf="product.categoryName">Category: {{ product.categoryName }}</p>
+      <p class="muted">Stock: {{ product.stock }}</p>
+      <div *ngIf="message" class="error" style="color:#2e7d32;">{{ message }}</div>
+      <div *ngIf="error" class="error">{{ error }}</div>
+      <div class="row" style="max-width:260px;">
+        <div><label>Qty</label><input type="number" min="1" [(ngModel)]="quantity" [max]="product.stock" /></div>
+      </div>
+      <button class="btn" (click)="addToCart()" [disabled]="product.stock <= 0">Add to Cart</button>
+      <a class="btn btn-secondary" routerLink="/products">Back</a>
+    </div>
+  </div>
+</div>

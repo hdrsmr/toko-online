@@ -1,0 +1,28 @@
+<h2>Category Management</h2>
+<div class="error" *ngIf="error">{{ error }}</div>
+
+<div class="card">
+  <h3>{{ editing ? 'Edit Category' : 'New Category' }}</h3>
+  <div class="row">
+    <div><label>Name</label><input [(ngModel)]="form.name" /></div>
+    <div><label>Description</label><input [(ngModel)]="form.description" /></div>
+  </div>
+  <button class="btn" (click)="submit()">{{ editing ? 'Update' : 'Create' }}</button>
+  <button class="btn btn-secondary" *ngIf="editing" (click)="reset()">Cancel</button>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead><tr><th>ID</th><th>Name</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let c of categories">
+        <td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.description }}</td>
+        <td>
+          <button class="btn btn-secondary" (click)="edit(c)">Edit</button>
+          <button class="btn btn-danger" (click)="remove(c)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted" *ngIf="categories.length === 0">No categories.</p>
+</div>

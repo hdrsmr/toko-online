@@ -1,0 +1,20 @@
+<h2>Checkout</h2>
+<div class="error" *ngIf="error">{{ error }}</div>
+
+<div class="card" *ngIf="success">
+  <h3>Order placed!</h3>
+  <p>Order #{{ orderId }} created successfully.</p>
+  <a class="btn" routerLink="/orders">View my orders</a>
+</div>
+
+<div class="card" *ngIf="!success && cart">
+  <table class="table" *ngIf="cart.items && cart.items.length > 0; else empty">
+    <thead><tr><th>Product</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let i of cart.items"><td>{{ i.name }}</td><td>{{ i.subtotal | currency:'IDR':'symbol':'1.0-0' }}</td></tr>
+    </tbody>
+    <tfoot><tr><th>Total</th><th>{{ cart.total | currency:'IDR':'symbol':'1.0-0' }}</th></tr></tfoot>
+  </table>
+  <ng-template #empty><p class="muted">Cart is empty. <a routerLink="/products">Shop now</a></p></ng-template>
+  <button class="btn" *ngIf="cart.items && cart.items.length > 0" (click)="placeOrder()">Place Order</button>
+</div>

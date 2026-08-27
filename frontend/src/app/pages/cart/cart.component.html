@@ -1,0 +1,29 @@
+<h2>Shopping Cart</h2>
+<div class="error" *ngIf="error">{{ error }}</div>
+
+<div class="card" *ngIf="cart">
+  <table class="table" *ngIf="cart.items && cart.items.length > 0; else empty">
+    <thead>
+      <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of cart.items">
+        <td>
+          <img *ngIf="i.imageUrl" [src]="i.imageUrl" style="width:48px;height:48px;object-fit:cover;vertical-align:middle;margin-right:8px;" />
+          {{ i.name }}
+        </td>
+        <td>{{ i.price | currency:'IDR':'symbol':'1.0-0' }}</td>
+        <td><input type="number" min="1" [ngModel]="i.quantity" (ngModelChange)="update(i.id, $event)" style="width:80px;" /></td>
+        <td>{{ i.subtotal | currency:'IDR':'symbol':'1.0-0' }}</td>
+        <td><button class="btn btn-danger" (click)="remove(i.id)">Remove</button></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><th colspan="3">Total</th><th>{{ cart.total | currency:'IDR':'symbol':'1.0-0' }}</th><th></th></tr>
+    </tfoot>
+  </table>
+  <ng-template #empty><p class="muted">Your cart is empty.</p></ng-template>
+
+  <a class="btn" *ngIf="cart.items && cart.items.length > 0" routerLink="/checkout">Checkout</a>
+  <a class="btn btn-secondary" routerLink="/products">Continue Shopping</a>
+</div>

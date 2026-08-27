@@ -1,0 +1,17 @@
+<h2>My Orders</h2>
+<div class="error" *ngIf="error">{{ error }}</div>
+<div class="card">
+  <table class="table" *ngIf="orders.length > 0; else empty">
+    <thead><tr><th>Order #</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.id }}</td>
+        <td>{{ o.createdAt | date:'medium' }}</td>
+        <td>{{ o.totalPrice | currency:'IDR':'symbol':'1.0-0' }}</td>
+        <td>{{ o.status }}</td>
+        <td><a [routerLink]="['/orders', o.id]">Detail</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #empty><p class="muted">No orders yet.</p></ng-template>
+</div>

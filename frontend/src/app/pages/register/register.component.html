@@ -1,0 +1,81 @@
+<div class="auth-wrap">
+  <div class="auth-banner">
+    <div class="leaf">🌿</div>
+    <h1>Buat Akun Baru</h1>
+    <p>Bergabunglah dengan Hutan Exotic Kadal Store</p>
+  </div>
+
+  <div class="auth-card">
+    <h2>Daftar</h2>
+    <p class="subtitle">Isi data dirimu untuk mulai berbelanja</p>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">🐾</span>
+          <input formControlName="username" placeholder="minimal 3 huruf" autocomplete="username" />
+        </div>
+        <div class="field-error" *ngIf="f['username'].touched && f['username'].errors as e">
+          <span *ngIf="e['required']">Username wajib diisi.</span>
+          <span *ngIf="e['minlength']">Username minimal 3 karakter.</span>
+          <span *ngIf="e['maxlength']">Username maksimal 50 karakter.</span>
+          <span *ngIf="fieldErrors['username']">{{ fieldErrors['username'] }}</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input formControlName="email" type="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field-error" *ngIf="f['email'].touched && f['email'].errors as e">
+          <span *ngIf="e['required']">Email wajib diisi.</span>
+          <span *ngIf="e['email']">Format email tidak valid.</span>
+          <span *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input formControlName="password" type="password" placeholder="minimal 6 karakter" autocomplete="new-password" />
+        </div>
+        <div class="strength" *ngIf="f['password'].value">
+          <span [style.width.%]="passwordStrength() * 25"
+                [style.background]="passwordStrength() <= 1 ? 'var(--coral)' : passwordStrength() === 2 ? 'var(--amber)' : 'var(--jungle-500)'"></span>
+        </div>
+        <div class="field-error" *ngIf="f['password'].touched && f['password'].errors as e">
+          <span *ngIf="e['required']">Password wajib diisi.</span>
+          <span *ngIf="e['minlength']">Password minimal 6 karakter.</span>
+          <span *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Konfirmasi Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔑</span>
+          <input formControlName="confirmPassword" type="password" placeholder="ulangi password" autocomplete="new-password" />
+        </div>
+        <div class="field-error" *ngIf="f['confirmPassword'].touched && f['confirmPassword'].errors as e">
+          <span *ngIf="e['required']">Konfirmasi password wajib diisi.</span>
+        </div>
+        <div class="field-error" *ngIf="form.errors?.['mismatch'] && f['confirmPassword'].touched">
+          Password tidak cocok.
+        </div>
+      </div>
+
+      <button class="btn" type="submit" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        <span *ngIf="!loading">Daftar Sekarang</span>
+      </button>
+    </form>
+
+    <p class="foot">Sudah punya akun? <a routerLink="/login">Masuk di sini</a></p>
+  </div>
+</div>

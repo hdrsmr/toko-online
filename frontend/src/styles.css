@@ -1,0 +1,287 @@
+/* ===========================================================
+   KADAL STORE — TEMA "HUTAN EXOTIC"
+   Palet: emerald/jungle + aksen bunga tropis (emas & terracotta)
+   =========================================================== */
+
+:root {
+  /* Forest greens */
+  --jungle-900: #07261b;
+  --jungle-800: #0f3d2e;
+  --jungle-700: #14513b;
+  --jungle-600: #1b6b4c;
+  --jungle-500: #2d8a5f;
+  --jungle-400: #41a872;
+  --leaf-300: #74c69d;
+  --leaf-200: #b7e4c7;
+  --leaf-100: #d8f3dc;
+
+  /* Exotic accents */
+  --gold: #ffb703;
+  --amber: #fb8500;
+  --coral: #e76f51;
+  --blossom: #ffd166;
+
+  /* Neutrals */
+  --cream: #f4f9f1;
+  --paper: #ffffff;
+  --ink: #15302a;
+  --muted: #5f7a70;
+  --line: #d9e8df;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(7, 38, 27, .18);
+  --shadow-soft: 0 6px 18px rgba(7, 38, 27, .12);
+  --font: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-head: "Poppins", "Quicksand", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--jungle-800);
+  background-image:
+    radial-gradient(900px 600px at 110% -10%, rgba(255, 183, 3, .18), transparent 60%),
+    radial-gradient(700px 500px at -10% 10%, rgba(65, 168, 114, .35), transparent 55%),
+    linear-gradient(160deg, #0c3527 0%, #0f3d2e 45%, #14513b 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Decorative leaf texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M60 10c14 18 14 40 0 60-14-20-14-42 0-60z'/%3E%3Cpath d='M60 110c-14-18-14-40 0-60 14 20 14 42 0 60z'/%3E%3Cpath d='M10 60c18-14 40-14 60 0-20 14-42 14-60 0z'/%3E%3Cpath d='M110 60c-18 14-40 14-60 0 20-14 42-14 60 0z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-head); color: #eafff3; line-height: 1.2; }
+.card h1, .card h2, .card h3, .card h4,
+.auth-card h2, .product-card .name { color: var(--jungle-800); }
+
+a { color: var(--jungle-600); text-decoration: none; font-weight: 600; }
+a:hover { color: var(--amber); text-decoration: underline; }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 24px 16px 64px; position: relative; z-index: 1; }
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border: none; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--jungle-500), var(--jungle-700));
+  color: #fff; cursor: pointer; font-size: 15px; font-weight: 700; font-family: var(--font);
+  box-shadow: var(--shadow-soft); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); filter: brightness(1.06); text-decoration: none; }
+.btn:active { transform: translateY(0); }
+.btn:disabled { background: #9bb6ac; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-secondary { background: linear-gradient(135deg, #6b8f80, #4d6f63); }
+.btn-secondary:hover { filter: brightness(1.08); }
+
+.btn-danger { background: linear-gradient(135deg, var(--coral), #c1452e); }
+.btn-danger:hover { filter: brightness(1.06); }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--blossom), var(--amber));
+  color: #4a2c00;
+}
+
+/* ---------------- Cards ---------------- */
+.card {
+  background: rgba(255, 255, 255, .96);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--jungle-400);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.card::after {
+  content: "🌿";
+  position: absolute; top: 14px; right: 16px; font-size: 18px; opacity: .5;
+}
+
+/* ---------------- Form controls ---------------- */
+label { font-weight: 600; font-size: 13px; color: var(--jungle-800); display: block; margin-top: 10px; }
+
+input, select, textarea {
+  width: 100%; padding: 11px 13px; margin: 6px 0 12px;
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: var(--font); background: #fbfdfb; color: var(--ink);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--jungle-400);
+  box-shadow: 0 0 0 4px rgba(65, 168, 114, .18);
+}
+input::placeholder, textarea::placeholder { color: #9bb0a6; }
+
+.error { color: var(--coral); font-size: 13px; font-weight: 600; margin: 4px 0; }
+.muted { color: var(--muted); }
+
+/* ---------------- Navbar ---------------- */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(135deg, rgba(11, 47, 34, .92), rgba(20, 81, 59, .92));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #eafff3; padding: 0 20px; display: flex; align-items: center; gap: 18px; height: 62px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+  border-bottom: 2px solid rgba(255, 183, 3, .35);
+}
+.navbar a, .navbar button { color: #eafff3; font-weight: 600; }
+.navbar a:hover { color: var(--gold); text-decoration: none; }
+.navbar .brand {
+  font-family: var(--font-head); font-weight: 700; font-size: 20px; letter-spacing: .3px;
+  display: inline-flex; align-items: center; gap: 8px; color: #fff;
+}
+.navbar .brand .logo {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  border-radius: 50%; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.navbar .spacer { flex: 1; }
+.navbar .nav-link {
+  padding: 8px 12px; border-radius: 999px; transition: background .15s ease;
+}
+.navbar .nav-link:hover { background: rgba(255, 255, 255, .12); }
+.navbar .nav-link.active { background: rgba(255, 183, 3, .22); color: var(--gold); }
+.navbar button.nav-btn {
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; font-family: var(--font);
+  font-weight: 600; color: #fff; transition: background .15s ease;
+}
+.navbar button.nav-btn:hover { background: rgba(255, 255, 255, .22); }
+.navbar .user-pill {
+  background: rgba(255, 255, 255, .12); padding: 6px 14px; border-radius: 999px; font-weight: 600;
+}
+.badge {
+  background: linear-gradient(135deg, var(--gold), var(--amber)); color: #4a2c00;
+  border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 700; margin-left: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+
+/* ---------------- Grid & product cards ---------------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+
+.product-card {
+  background: #fff; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-soft); transition: transform .18s ease, box-shadow .18s ease;
+  border: 1px solid var(--line); display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.product-card a { font-weight: 700; color: var(--ink); }
+.product-card a:hover { color: var(--jungle-600); text-decoration: none; }
+.product-card img {
+  width: 100%; height: 180px; object-fit: cover; background: var(--leaf-100);
+  border-bottom: 3px solid var(--leaf-200);
+}
+.product-card .body { padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.product-card .name { font-family: var(--font-head); font-weight: 600; font-size: 16px; }
+.product-card .cat-chip {
+  align-self: flex-start; background: var(--leaf-100); color: var(--jungle-700);
+  font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+}
+.price { color: var(--jungle-600); font-weight: 800; font-size: 17px; font-family: var(--font-head); }
+
+/* ---------------- Tables ---------------- */
+.table { width: 100%; border-collapse: collapse; border-radius: var(--radius-sm); overflow: hidden; }
+.table th, .table td { border-bottom: 1px solid var(--line); padding: 11px 12px; text-align: left; font-size: 14px; }
+.table th { background: linear-gradient(135deg, var(--jungle-600), var(--jungle-700)); color: #eafff3; font-weight: 700; }
+.table tbody tr:hover { background: var(--leaf-100); }
+.table tfoot th { background: var(--leaf-200); color: var(--jungle-800); }
+
+/* ---------------- Pagination ---------------- */
+.pagination { display: flex; gap: 10px; align-items: center; margin-top: 18px; justify-content: center; }
+.pagination span { color: var(--leaf-100); font-weight: 600; }
+
+/* ---------------- Row / layout helpers ---------------- */
+.row { display: flex; gap: 14px; flex-wrap: wrap; }
+.row > * { flex: 1; min-width: 140px; }
+
+/* ---------------- Auth (login / register) ---------------- */
+.auth-wrap {
+  max-width: 460px; margin: 40px auto; position: relative; z-index: 1;
+}
+.auth-wrap .auth-banner {
+  text-align: center; color: #eafff3; margin-bottom: 18px;
+}
+.auth-wrap .auth-banner .leaf {
+  font-size: 46px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4));
+}
+.auth-wrap .auth-banner h1 {
+  color: #fff; margin: 8px 0 4px; font-size: 26px;
+}
+.auth-wrap .auth-banner p { color: var(--leaf-200); margin: 0; font-weight: 500; }
+
+.auth-card {
+  background: rgba(255, 255, 255, .97);
+  border-radius: 22px; padding: 30px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  border: 1px solid rgba(255, 255, 255, .5);
+}
+.auth-card h2 {
+  margin: 0 0 4px; font-size: 24px; color: var(--jungle-800); text-align: center;
+}
+.auth-card .subtitle { text-align: center; color: var(--muted); margin: 0 0 18px; font-weight: 500; }
+.auth-card .field { margin-bottom: 6px; }
+.auth-card .field-error {
+  color: var(--coral); font-size: 12.5px; font-weight: 600; margin: -4px 0 8px;
+}
+.auth-card .input-wrap { position: relative; }
+.auth-card input { padding-left: 40px; margin: 4px 0 4px; }
+.auth-card .input-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-30%); font-size: 16px; opacity: .7;
+}
+.auth-card .btn { width: 100%; margin-top: 10px; padding: 13px; font-size: 16px; }
+.auth-card .foot { text-align: center; margin-top: 16px; color: var(--muted); }
+.auth-card .strength { height: 6px; border-radius: 999px; background: var(--line); margin: 0 0 10px; overflow: hidden; }
+.auth-card .strength > span { display: block; height: 100%; width: 0; transition: width .25s ease, background .25s ease; }
+
+/* ---------------- Status pills ---------------- */
+.status {
+  display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--leaf-100); color: var(--jungle-700);
+}
+
+/* ---------------- Spinner ---------------- */
+.spinner {
+  width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,.5);
+  border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------------- Misc ---------------- */
+.page-title {
+  color: #fff; font-size: 28px; margin: 10px 0 18px; text-shadow: 0 2px 10px rgba(0,0,0,.3);
+  display: flex; align-items: center; gap: 10px;
+}
+.page-title::before { content: "🌿"; }
+.section-title { color: var(--jungle-800); margin: 0 0 14px; font-size: 20px; }
+.banner-hero {
+  background: linear-gradient(135deg, rgba(20,81,59,.85), rgba(11,47,34,.85));
+  border: 1px solid rgba(255,183,3,.3); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 22px; color: #eafff3;
+  display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow);
+}
+.banner-hero .big { font-size: 40px; }
+.banner-hero h2 { color: #fff; margin: 0 0 4px; }
+.banner-hero p { margin: 0; color: var(--leaf-200); }
+
+@media (max-width: 600px) {
+  .navbar { gap: 10px; padding: 0 12px; }
+  .navbar .brand { font-size: 17px; }
+  .row { flex-direction: column; }
+}

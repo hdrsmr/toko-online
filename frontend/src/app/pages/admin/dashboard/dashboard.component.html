@@ -1,0 +1,83 @@
+<div class="dash">
+  <div class="dash-overlay"></div>
+
+  <div class="dash-content">
+    <header class="dash-header">
+      <div>
+        <h1>🌿 Dashboard Admin</h1>
+        <p>Selamat datang di Hutan Exotic — pusat kendali toko Kadal Store</p>
+      </div>
+      <div class="dash-avatar">🦎</div>
+    </header>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <div class="dash-loading" *ngIf="loading">Memuat data dashboard…</div>
+
+    <div *ngIf="!loading">
+      <!-- Stat cards -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📦</div>
+          <div class="stat-body">
+            <span class="stat-label">Total Produk</span>
+            <span class="stat-value">{{ totalProducts }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <div class="stat-body">
+            <span class="stat-label">Total Pesanan</span>
+            <span class="stat-value">{{ totalOrders }}</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🗂️</div>
+          <div class="stat-body">
+            <span class="stat-label">Total Kategori</span>
+            <span class="stat-value">{{ totalCategories }}</span>
+          </div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-icon">💰</div>
+          <div class="stat-body">
+            <span class="stat-label">Total Pendapatan</span>
+            <span class="stat-value">{{ totalRevenue | currency:'IDR':'symbol':'1.0-0' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + quick links -->
+      <div class="dash-row">
+        <section class="panel chart-panel">
+          <h2 class="panel-title">📈 Grafik Penjualan (7 Hari Terakhir)</h2>
+          <div class="chart">
+            <div class="bar-col" *ngFor="let c of chart">
+              <div class="bar-track">
+                <div class="bar-fill" [style.height.%]="barHeight(c.revenue)">
+                  <span class="bar-tip" *ngIf="c.revenue > 0">{{ formatShort(c.revenue) }}</span>
+                </div>
+              </div>
+              <div class="bar-label">{{ c.label }}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel link-panel">
+          <h2 class="panel-title">⚡ Menu Cepat</h2>
+          <a class="quick-link" routerLink="/admin/products">
+            <span>📦</span> Product Management
+          </a>
+          <a class="quick-link" routerLink="/admin/categories">
+            <span>🗂️</span> Category Management
+          </a>
+          <a class="quick-link" routerLink="/admin/orders">
+            <span>🧾</span> Order Management
+          </a>
+          <a class="quick-link" routerLink="/products">
+            <span>🛒</span> Lihat Toko
+          </a>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

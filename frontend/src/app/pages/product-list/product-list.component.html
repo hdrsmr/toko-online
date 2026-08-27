@@ -1,0 +1,44 @@
+<h2>Products</h2>
+<div class="card">
+  <div class="row">
+    <div>
+      <label>Search name</label>
+      <input [(ngModel)]="name" placeholder="Search products..." (keyup.enter)="search()" />
+    </div>
+    <div>
+      <label>Category</label>
+      <select [(ngModel)]="categoryId" (change)="search()">
+        <option [ngValue]="null">All</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+      </select>
+    </div>
+    <div style="flex:0 0 auto;align-self:flex-end;">
+      <button class="btn" (click)="search()">Search</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="muted">Loading...</div>
+
+<div class="grid" *ngIf="!loading">
+  <div class="product-card" *ngFor="let p of products">
+    <a [routerLink]="['/products', p.id]">
+      <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.name" />
+      <img *ngIf="!p.imageUrl" src="https://via.placeholder.com/220x160?text=No+Image" [alt]="p.name" />
+    </a>
+    <div class="body">
+      <a [routerLink]="['/products', p.id]"><strong>{{ p.name }}</strong></a>
+      <div class="price">{{ p.price | currency:'IDR':'symbol':'1.0-0' }}</div>
+      <div class="muted" *ngIf="p.categoryName">{{ p.categoryName }}</div>
+      <div class="muted">Stock: {{ p.stock }}</div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && products.length === 0" class="muted">No products found.</div>
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button class="btn btn-secondary" (click)="prev()" [disabled]="page === 0">Prev</button>
+  <span>Page {{ page + 1 }} / {{ totalPages }}</span>
+  <button class="btn btn-secondary" (click)="next()" [disabled]="page + 1 >= totalPages">Next</button>
+</div>

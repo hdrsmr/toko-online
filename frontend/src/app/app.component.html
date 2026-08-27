@@ -1,0 +1,32 @@
+<header class="navbar">
+  <a class="brand" routerLink="/">
+    <span class="logo">🦎</span> Kadal Store
+  </a>
+  <a class="nav-link" routerLink="/products" routerLinkActive="active">Produk</a>
+  <a class="nav-link" routerLink="/cart" routerLinkActive="active">
+    Keranjang<span class="badge" *ngIf="(cart.count$ | async) as cnt"><ng-container *ngIf="cnt > 0">{{ cnt }}</ng-container></span>
+  </a>
+  <div class="spacer"></div>
+  <ng-container *ngIf="auth.isLoggedIn(); else guest">
+    <span class="user-pill">Hi, {{ auth.currentUser?.username }}</span>
+    <a class="nav-link" *ngIf="auth.isAdmin()" routerLink="/admin" routerLinkActive="active">Admin</a>
+    <a class="nav-link" routerLink="/orders" routerLinkActive="active">Pesanan</a>
+    <button class="nav-btn" (click)="logout()">Logout</button>
+  </ng-container>
+  <ng-template #guest>
+    <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+    <a class="nav-link" routerLink="/register" routerLinkActive="active">Register</a>
+  </ng-template>
+</header>
+
+<main class="container">
+  <div class="banner-hero" *ngIf="isHome">
+    <div class="big">🌴</div>
+    <div>
+      <h2>Selamat datang di Hutan Exotic</h2>
+      <p>Temukan koleksi produk unik &amp; eksotis dari Kadal Store.</p>
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+</main>

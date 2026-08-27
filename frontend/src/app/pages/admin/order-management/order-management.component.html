@@ -1,0 +1,28 @@
+<h2>Order Management</h2>
+<div class="error" *ngIf="error">{{ error }}</div>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Order #</th><th>Date</th><th>Total</th><th>Status</th><th>Change</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.id }}</td>
+        <td>{{ o.createdAt | date:'short' }}</td>
+        <td>{{ o.totalPrice | currency:'IDR':'symbol':'1.0-0' }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+          <select #sel [value]="o.status" (change)="updateStatus(o, sel.value)">
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select>
+        </td>
+        <td><a [routerLink]="['/orders', o.id]">Detail</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted" *ngIf="orders.length === 0">No orders.</p>
+</div>
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button class="btn btn-secondary" (click)="prev()" [disabled]="page === 0">Prev</button>
+  <span>Page {{ page + 1 }} / {{ totalPages }}</span>
+  <button class="btn btn-secondary" (click)="next()" [disabled]="page + 1 >= totalPages">Next</button>
+</div>
