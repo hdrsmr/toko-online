@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { AddToCartRequest, Cart, UpdateCartRequest } from '../models';
-
-const API = 'http://localhost:7777/api';
+import { API_URL as API } from '../api.config';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {

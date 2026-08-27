@@ -18,22 +18,36 @@ services:
       timeout: 5s
       retries: 5
 
-#  backend:
-#    build:
-#      context: ./backend
-#      dockerfile: Dockerfile
-#    container_name: tokoonline-backend
-#    restart: unless-stopped
-#    depends_on:
-#      postgres:
-#        condition: service_healthy
-#    environment:
-#      DB_URL: jdbc:postgresql://postgres:5432/tokoonline
-#      DB_USERNAME: postgres
-#      DB_PASSWORD: postgres
-#      JWT_SECRET: YWFhYmJiY2NjZGRkZWVmZmdoaWppa2tsbW1ub29wcHFyc3R1dnd4eXoxMjM0NTY3ODkw
-#    ports:
-#      - "7777:7777"
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tokoonline-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/tokoonline
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: YWFhYmJiY2NjZGRkZWVmZmdoaWppa2tsbW1ub29wcHFyc3R1dnd4eXoxMjM0NTY3ODkw
+      CORS_ALLOWED_ORIGINS: http://localhost:4200
+    ports:
+      - "7777:7777"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tokoonline-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      API_URL: http://localhost:7777/api
+    ports:
+      - "4200:80"
 
 volumes:
   postgres_data:

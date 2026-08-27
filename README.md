@@ -55,14 +55,29 @@ npx ng serve
 ```
 Buka `http://localhost:4200`.
 
-### Menjalankan semua dengan Docker (opsional)
-Pertama build jar backend:
+### Menjalankan semua dengan Docker
+Backend (Spring Boot) dan frontend (Angular + nginx) sudah di-containerize.
+Cukup jalankan:
 ```bash
-cd backend && mvn package -DskipTests && cd ..
 docker compose up -d --build
 ```
-Ini akan menjalankan PostgreSQL dan backend (port 7777). Frontend tetap dijalankan
-secara lokal dengan `ng serve` untuk kemudahan development.
+Layanan yang berjalan:
+- **PostgreSQL** : `localhost:5432`
+- **Backend API** : `localhost:7777` (Swagger UI: `http://localhost:7777/swagger-ui.html`)
+- **Frontend**    : `http://localhost:4200`
+
+> Build backend dilakukan di dalam image Docker (multi-stage), sehingga tidak
+> perlu `mvn package` manual. Frontend di-build dengan Node lalu di-serve via
+> nginx. URL API frontend di-injeksi saat container frontend start melalui
+> environment `API_URL` (default `http://localhost:7777/api`).
+
+Untuk menghentikan:
+```bash
+docker compose down
+```
+
+Pengembangan lokal (di luar Docker) tetap bisa dilakukan: backend dengan
+`mvn spring-boot:run` dan frontend dengan `npm install && npx ng serve`.
 
 ## Akun Default
 | Role    | Username | Password  |
